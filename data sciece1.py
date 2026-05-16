@@ -18,9 +18,14 @@ df.head(10)
 
 df.dropna(how='all')
 
-df.fillna('bfill')
 
-df.interpolate()
+df.bfill()
+
+numeric_cols = df.select_dtypes(include=['number']).interpolate()
+
+df[numeric_cols.columns] = numeric_cols
+
+
 
 df_dropped = df.dropna()
 df_dropped
